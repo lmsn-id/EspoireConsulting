@@ -1,0 +1,62 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1773070021458,
+      "tag": "0000_clumsy_loners",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1773073476681,
+      "tag": "0001_tricky_justin_hammer",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1773588457969,
+      "tag": "0002_conscious_hardball",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1773592294812,
+      "tag": "0003_perpetual_living_tribunal",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1773820699846,
+      "tag": "0004_dashing_boomer",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1773903812538,
+      "tag": "0005_ancient_patch",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1773933611079,
+      "tag": "0006_hot_mysterio",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1775733035838,
+      "tag": "0007_daily_captain_britain",
+      "breakpoints": true
+    }
+  ]
+}

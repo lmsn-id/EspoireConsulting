@@ -1,0 +1,221 @@
+export const minatbakatInstructions = {
+  title: "Petunjuk Pengerjaan",
+  content:
+    "Bacalah setiap pernyataan di bawah ini. Jika Anda setuju dengan pernyataan tersebut, silakan pilih (Yes / No) pada pilihan yang tersedia. Tidak ada jawaban yang benar atau salah.",
+};
+
+export const minatbakatQuestions = [
+  { id: 1, question: "Senang menonton drama" },
+  { id: 2, question: "Senang Melatih Orang" },
+  { id: 3, question: "Mampu bermain dalam drama / berakting" },
+  {
+    id: 4,
+    question: "Suka membaca mengenai topik-topik khusus atas keinginan sendiri",
+  },
+  { id: 5, question: "Mampu melakukan percobaan atau penelitian ilmiah" },
+  { id: 6, question: "Artistik" },
+  {
+    id: 7,
+    question: "Mampu memprogram komputer untuk mempelajari masalah ilmiah",
+  },
+
+  { id: 8, question: "Tertarik menjadi pengawas konstruksi bangunan" },
+  { id: 9, question: "Suka dalam memecahkan soal eksak" },
+  { id: 10, question: "Mampu melakukan dan menyukai tugas administratif" },
+  { id: 11, question: "Bisa mempengaruhi dan membujuk orang lain" },
+  { id: 12, question: "Prosedural (Mengikuti aturan)" },
+  { id: 13, question: "Suka menggunakan aplikasi pencatatan keuangan" },
+  { id: 14, question: "Suka memperbaiki motor" },
+  { id: 15, question: "Bisa mengekspresikan diri secara kreatif" },
+  { id: 16, question: "Ingin bekerja dibagian Staff keuangan" },
+  {
+    id: 17,
+    question: "Mampu menyebutkan makanan yang memiliki protein tinggi",
+  },
+  { id: 18, question: "Suka melakukan pekerjaan social" },
+  {
+    id: 19,
+    question: "Mampu mengetahui bagaimana menjadi pemimpin yang baik/ berhasil",
+  },
+  { id: 20, question: "Tidak suka menyatakan perasaan" },
+  { id: 21, question: "Percaya diri" },
+  { id: 22, question: "Suka menerapkan matematika dalam masalah praktis" },
+  { id: 23, question: "Emosional" },
+  { id: 24, question: "Menyukai memperbaiki peralatan mekanik" },
+  {
+    id: 25,
+    question: "Mampu menghibur dan menemani orang yang lebih tua dari saya",
+  },
+  { id: 26, question: "Senang memulai proyek baru" },
+  { id: 27, question: "Suka kegiatan akademis" },
+  { id: 28, question: "Ramah" },
+  { id: 29, question: "Efisien dan Terstruktur" },
+  { id: 30, question: "Suka menggunakan perkakas bengkel dan mesin" },
+  {
+    id: 31,
+    question: "Suka menjaga / mengurus mengawasi anak-anak",
+  },
+  { id: 32, question: "Senang menganalisa dan mengevaluasi" },
+  { id: 33, question: "Senang melatih binatang" },
+  { id: 34, question: "Tertarik menjadi aktor/ aktris" },
+  { id: 35, question: "Mampu memainkan alat musik" },
+  {
+    id: 36,
+    question: "Tertarik menjadi konselor masalah pribadi",
+  },
+  {
+    id: 37,
+    question: "Ingin menjadi pemain dalam kelompok musik",
+  },
+  {
+    id: 38,
+    question: "Tertarik menjadi ahli biologi/ hayati",
+  },
+  { id: 39, question: "Tertarik menjadi pekerja sosial" },
+  { id: 40, question: "Energetik" },
+  { id: 41, question: "Suka bekerja dalam kelompok" },
+  { id: 42, question: "Suka membaca buku/ majalah ilmiah" },
+  { id: 43, question: "Suka mengutak-atik mesin/alat elektronik" },
+  { id: 44, question: "Suka kegiatan di luar ruangan" },
+  { id: 45, question: "Senang memotret atau videographer" },
+  { id: 46, question: "Suka membuat lukisan/ foto orang" },
+  { id: 47, question: "Senang bekerja di situasi yang bebas" },
+  { id: 48, question: "Membuat Hari Saya Terstruktur" },
+  {
+    id: 49,
+    question: "Mampu menarik perhatian orang untuk menceritakan masalah mereka",
+  },
+  { id: 50, question: "Memperhatikan Detailnya" },
+  { id: 51, question: "Sering diminta mengumpulkan data" },
+  {
+    id: 52,
+    question: "Suka membuat sketsa, Mendesign atau melukis",
+  },
+  { id: 53, question: "Mampu mengajar orang dewasa dengan mudah" },
+  {
+    id: 54,
+    question: "Antusias berparisipasi dalam pencarian dana/ amal",
+  },
+  { id: 55, question: "Mampu mudah berbicara dengan semua orang" },
+  { id: 56, question: "Suka mempelajari teori ilmiah" },
+  { id: 57, question: "Tertarik menjadi pekerja riset ilmiah" },
+  { id: 58, question: "Mampu mengatur pekerjaan orang lain" },
+  { id: 59, question: "Bisa menguasai diri" },
+  {
+    id: 60,
+    question: "Mampu membuat kelompok sosial/ kerja berjalan dengan baik",
+  },
+  { id: 61, question: "Tertarik menjadi insinyur otomotif" },
+  {
+    id: 62,
+    question: "Suka membuat catatan pengeluaran yang terperinci",
+  },
+  { id: 63, question: "Kompleks" },
+  { id: 64, question: "Mampu mengelola usaha kecil" },
+  { id: 65, question: "Rumit" },
+  {
+    id: 66,
+    question: "Tertarik menjadi spesialis perikanan/ margasatwa",
+  },
+  {
+    id: 67,
+    question: "Suka memimpin kelompok dalam meraih tujuan tertentu",
+  },
+  { id: 68, question: "Suka menjual suatu barang" },
+  { id: 69, question: "Tegas" },
+  {
+    id: 70,
+    question: "Mampu mencatat dengan cermat pembayaran/ penjualan",
+  },
+  { id: 71, question: "Suka mengerjakan proyek ilmiah" },
+  {
+    id: 72,
+    question: "Bisa menyatakan perasaan dengan jelas",
+  },
+  {
+    id: 73,
+    question: "Menyusun Sesuatu Atau Merakit Model",
+  },
+  { id: 74, question: "Senang mengamati" },
+  {
+    id: 75,
+    question:
+      "Mampu memengaruhi orang lain supaya melakukan sesuatu dengan caranya",
+  },
+  { id: 76, question: "Senang mengerjakan kerajinan tangan" },
+  { id: 77, question: "Suka bekerja menggunakan tangan" },
+  {
+    id: 78,
+    question: "Suka membantu orang lain dengan masalah pribadinya",
+  },
+  { id: 79, question: "Senang kegiatan fisik" },
+  {
+    id: 80,
+    question: "Tertarik menjadi ahli teknisi laboratorium medis",
+  },
+  { id: 81, question: "Ingin menjadi seniman" },
+  {
+    id: 82,
+    question:
+      "Mampu melakukan perbaikan kecil pada pipa air, kran, dan lain-lain",
+  },
+  { id: 83, question: "Mampu membuat gambar dengan skala" },
+  {
+    id: 84,
+    question: "Prosedural (Suka mengikuti aturan)",
+  },
+  {
+    id: 85,
+    question: "Suka mengarsip surat dan berkas-berkas lain",
+  },
+  {
+    id: 86,
+    question: "Mampu menjadi seorang pembicara di depan umum yang baik",
+  },
+  { id: 87, question: "Mampu memimpin diskusi kelompok" },
+  {
+    id: 88,
+    question: "Suka melakukan pekerjaan surat menyurat/ masalah perkantoran",
+  },
+  { id: 89, question: "Senang bertemu orang baru" },
+  {
+    id: 90,
+    question: "Bisa bekerja dengan baik dalam system /aturan",
+  },
+  {
+    id: 91,
+    question: "Suka merancang perabotan, pakaian atau poster",
+  },
+  { id: 92, question: "Tertarik menjadi pembawa acara / MC" },
+  { id: 93, question: "Tertarik menjadi ilmuwan peneliti" },
+  { id: 94, question: "Suka memperbaiki alat-alat listrik" },
+  { id: 95, question: "Terbuka" },
+  { id: 96, question: "Tertarik menjadi penaksir biaya" },
+  { id: 97, question: "Suka mendamaikan orang" },
+  { id: 98, question: "Suka mengerjakan teka-teki" },
+  { id: 99, question: "Mampu mengajar anak-anak dengan mudah" },
+  {
+    id: 100,
+    question: "Suka membuat daftar inventaris dari persediaan/ produk",
+  },
+  { id: 101, question: "Suka olahraga" },
+  { id: 102, question: "Bisa menulis karya sastra" },
+  {
+    id: 103,
+    question: "Tertarik menjadi konselor kejuruan dan pekerjaan",
+  },
+  { id: 104, question: "Sensitif" },
+  {
+    id: 105,
+    question: "Senang petualangan / mengambil resiko",
+  },
+  {
+    id: 106,
+    question: "Ambisius dan cenderung berbicara apa adanya (Spontan)",
+  },
+  { id: 107, question: "Penurut" },
+  {
+    id: 108,
+    question: "Suka menyusun sistem pengarsipan",
+  },
+];

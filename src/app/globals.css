@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@plugin 'tailwind-scrollbar';
+
+ .hero-swiper {
+      border-radius: 1rem;
+    }
+    
+    .hero-swiper .swiper-slide {
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    
+    
+    .hero-pagination .swiper-pagination-bullet-active {
+      background: #8A9A7A;
+      opacity: 1;
+      width: 28px;
+      border-radius: 8px;
+    }
+    
+    .hero-swiper .swiper-slide {
+      opacity: 0 !important;
+      transition: opacity 1s ease-in-out;
+    }
+    
+    .hero-swiper .swiper-slide-active {
+      opacity: 1 !important;
+    }
+
+  .information-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  
+  .information-pagination .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: #A8B095;
+    opacity: 0.5;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin: 0 4px !important;
+  }
+  
+  .information-pagination .swiper-pagination-bullet-active {
+    background: #8A9A7A;
+    opacity: 1;
+    width: 28px;
+    border-radius: 8px;
+  }
+  
+  .information-pagination .swiper-pagination-bullet:hover {
+    background: #8A9A7A;
+    opacity: 0.8;
+  }
+  
+  .information-swiper .swiper-slide {
+    transition: opacity 0.8s ease-in-out !important;
+  }
+
+       .custom-pagination .swiper-pagination-bullet {
+          width: 8px;
+          height: 8px;
+          background: #d1d5db;
+          opacity: 0.7;
+          transition: all 0.3s ease;
+        }
+        .custom-pagination .swiper-pagination-bullet-active {
+          background: #f97316;
+          opacity: 1;
+          width: 20px;
+          border-radius: 4px;
+        }
+    
+        .psikotes-swiper .swiper-button-next,
+        .psikotes-swiper .swiper-button-prev,
+        .psychologist-swiper .swiper-button-next,
+        .psychologist-swiper .swiper-button-prev {
+          color: black;
+        }
+        .psikotes-swiper .swiper-pagination-bullet,
+        .psychologist-swiper .swiper-pagination-bullet {
+          background: black;
+        }
+
+        .home-dashboard-swiper {
+  width: 100%;
+}
+
+.home-dashboard-swiper .swiper-slide {
+  width: 100%;
+  display: flex;
+}
+
+.home-dashboard-swiper .swiper-slide > div {
+  width: 100%;
+}
+
+ .psikotes-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  
+  .psikotes-pagination .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: #A8B095;
+    opacity: 0.5;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin: 0 4px !important;
+  }
+  
+  .psikotes-pagination .swiper-pagination-bullet-active {
+    background: #8A9A7A;
+    opacity: 1;
+    width: 28px;
+    border-radius: 8px;
+  }
+  
+  .psikotes-pagination .swiper-pagination-bullet:hover {
+    background: #8A9A7A;
+    opacity: 0.8;
+  }
+  
