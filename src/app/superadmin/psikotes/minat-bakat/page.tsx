@@ -38,6 +38,6 @@ const TotalResultTest = cache(async (): Promise<number> => {
 });
 export default async function MintaBakatServer() {
     const dataTest: number = await TotalResultTest();
-    console.log(dataTest);
+
     return <MinatBakatClient TotalTest={dataTest} />
 }

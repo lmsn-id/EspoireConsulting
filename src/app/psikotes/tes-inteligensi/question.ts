@@ -1498,9 +1498,29 @@ export const questions8 = [
 ];
 
 export const intelligenzstrukturtest9 = {
-  title: "PETUNJUK DAN CONTOH UNTUK KELOMPOK SOAL 09",
+  title: "PETUNJUK DAN CONTOH UNTUK KELOMPOK SOAL 09 (TES HAFALAN KATA)",
   content: [
-    "Pada persoalan berikutnya, terdapat sejumlah pertanyaan mengenai kata-kata yang telah saudara hafalkan tadi. Coretlah jawaban saudara pada lembaran jawaban di belakang nomor soal yang sesuai.",
+    "⚠️ PERHATIAN: Sebelum mengerjakan soal, Anda akan memasuki TAHAP MENGHAAFAL selama 3 MENIT.",
+    "",
+    "📝 Pada tahap menghafal, Anda akan diberikan daftar kata-kata yang terbagi dalam 5 kategori:",
+    "   • Bunga",
+    "   • Perkakas",
+    "   • Burung",
+    "   • Kesenian",
+    "   • Binatang",
+    "",
+    "⏰ Waktu menghafal: 3 menit (180 detik)",
+    "   - Manfaatkan waktu dengan baik untuk menghafal kata-kata tersebut",
+    "   - Fokus pada pengelompokan kata berdasarkan kategorinya",
+    "   - Anda akan otomatis masuk ke contoh soal setelah waktu habis",
+    "",
+    "📋 Setelah tahap menghafal selesai, Anda akan diberikan CONTOH SOAL terlebih dahulu untuk memahami pola pertanyaan.",
+    "",
+    "✏️ Kemudian Anda akan mengerjakan soal sesungguhnya sebanyak 20 soal.",
+    "",
+    "💡 Pada persoalan berikutnya, terdapat sejumlah pertanyaan mengenai kata-kata yang telah saudara hafalkan tadi. Coretlah jawaban saudara pada lembaran jawaban di belakang nomor soal yang sesuai.",
+    "",
+    "🎯 Tips: Semakin banyak kata yang berhasil Anda hafalkan, semakin mudah menjawab pertanyaan!",
   ],
 };
 
@@ -1724,41 +1744,5 @@ export const questions9 = [
       d: "kesenian",
       e: "binatang",
     },
-  },
-];
-
-export const intelligenzstrukturtest10 = {
-  title: "PETUNJUK DAN CONTOH UNTUK KELOMPOK SOAL 10",
-  content: [
-    "Pada persoalan berikutnya, anda akan diberikan waktu 3 menit untuk menghafal kata-kata di bawah ini.",
-    "Setelah waktu menghafal habis, anda akan diberikan waktu 6 menit untuk mengerjakan soal.",
-  ],
-};
-
-export const questions10 = [
-  {
-    id: 177,
-    question: "Tuliskan 5 kata yang termasuk dalam kategori BUNGA!",
-    options: {} as Record<string, string>,
-  },
-  {
-    id: 178,
-    question: "Tuliskan 5 kata yang termasuk dalam kategori PERKAKAS!",
-    options: {} as Record<string, string>,
-  },
-  {
-    id: 179,
-    question: "Tuliskan 5 kata yang termasuk dalam kategori BURUNG!",
-    options: {} as Record<string, string>,
-  },
-  {
-    id: 180,
-    question: "Tuliskan 5 kata yang termasuk dalam kategori KESENIAN!",
-    options: {} as Record<string, string>,
-  },
-  {
-    id: 181,
-    question: "Tuliskan 5 kata yang termasuk dalam kategori BINATANG!",
-    options: {} as Record<string, string>,
   },
 ];

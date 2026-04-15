@@ -13,7 +13,6 @@ import {
     questions7,
     questions8,
     questions9,
-    questions10,
     intelligenzstrukturtest1,
     intelligenzstrukturtest2,
     intelligenzstrukturtest3,
@@ -22,8 +21,7 @@ import {
     intelligenzstrukturtest6,
     intelligenzstrukturtest7,
     intelligenzstrukturtest8,
-    intelligenzstrukturtest9,
-    intelligenzstrukturtest10
+    intelligenzstrukturtest9
 } from "@/app/psikotes/tes-inteligensi/question";
 
 type BaseQuestion = {
@@ -89,7 +87,7 @@ const getAllQuestions = (): Question[] => {
         return [
             ...(questions1 || []), ...(questions2 || []), ...(questions3 || []), ...(questions4 || []),
             ...(questions5 || []), ...(questions6 || []), ...(questions7 || []), ...(questions8 || []),
-            ...(questions9 || []), ...(questions10 || [])
+            ...(questions9 || [])
         ] as Question[];
     } catch (e) {
         console.error("Error loading questions:", e);
@@ -112,7 +110,6 @@ const getSectionByQuestionId = (id: number): number => {
     if (id >= 117 && id <= 128) return 7;
     if (id >= 137 && id <= 156) return 8;
     if (id >= 157 && id <= 176) return 9;
-    if (id >= 177 && id <= 181) return 10;
     return 0;
 };
 
@@ -127,7 +124,6 @@ const getSectionTitle = (section: number): string => {
         case 7: return intelligenzstrukturtest7?.title || "Section 7";
         case 8: return intelligenzstrukturtest8?.title || "Section 8";
         case 9: return intelligenzstrukturtest9?.title || "Section 9";
-        case 10: return intelligenzstrukturtest10?.title || "Section 10";
         default: return "Unknown Section";
     }
 };
@@ -143,7 +139,6 @@ const getTotalQuestionsInSection = (section: number): number => {
         case 7: return 12;
         case 8: return 20;
         case 9: return 20;
-        case 10: return 5;
         default: return 0;
     }
 };
@@ -277,7 +272,7 @@ export default function IntelligenzResultsDetailsClient({
 
     const getAnswersBySection = (): { [key: number]: AnswerItem[] } => {
         const sections: { [key: number]: AnswerItem[] } = {
-            1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: []
+            1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: []
         };
 
         if (!answers || !Array.isArray(answers)) return sections;
@@ -285,7 +280,7 @@ export default function IntelligenzResultsDetailsClient({
         answers.forEach(answer => {
             if (answer && answer.id) {
                 const section = getSectionByQuestionId(answer.id);
-                if (section >= 1 && section <= 10) {
+                if (section >= 1 && section <= 9) {
                     sections[section].push(answer);
                 }
             }
@@ -333,7 +328,7 @@ export default function IntelligenzResultsDetailsClient({
             ['Section', 'Judul Section', 'Jumlah Soal', 'Terjawab', 'Belum Terjawab', 'Persentase'],
         ];
 
-        for (let i = 1; i <= 10; i++) {
+        for (let i = 1; i <= 9; i++) {
             const sectionAnswers = answersBySection[i] || [];
             const totalQuestions = getTotalQuestionsInSection(i);
             const percentage = totalQuestions > 0 ? (sectionAnswers.length / totalQuestions) * 100 : 0;
@@ -349,7 +344,7 @@ export default function IntelligenzResultsDetailsClient({
 
         excelData.push([], ['D. DETAIL JAWABAN PER SECTION']);
 
-        for (let section = 1; section <= 10; section++) {
+        for (let section = 1; section <= 9; section++) {
             const sectionAnswers = answersBySection[section] || [];
             const sortedSectionAnswers = [...sectionAnswers].sort((a, b) => a.id - b.id);
 
@@ -378,10 +373,13 @@ export default function IntelligenzResultsDetailsClient({
             }
         }
 
+        // Hitung total soal keseluruhan (9 sections)
+        const totalQuestionsAll = [20, 20, 20, 16, 20, 20, 12, 20, 20].reduce((a, b) => a + b, 0);
+
         excelData.push(['E. STATISTIK KESELURUHAN']);
-        excelData.push(['Total Soal Keseluruhan', '181']);
+        excelData.push(['Total Soal Keseluruhan', totalQuestionsAll.toString()]);
         excelData.push(['Total Soal Terjawab', answers.length]);
-        excelData.push(['Persentase Penyelesaian', `${((answers.length / 181) * 100).toFixed(1)}%`]);
+        excelData.push(['Persentase Penyelesaian', `${((answers.length / totalQuestionsAll) * 100).toFixed(1)}%`]);
 
         const ws = XLSX.utils.aoa_to_sheet(excelData);
         ws['!cols'] = [{ wch: 20 }, { wch: 50 }, { wch: 30 }, { wch: 40 }, { wch: 20 }];
@@ -450,6 +448,9 @@ export default function IntelligenzResultsDetailsClient({
     const filteredAnswers = getFilteredAnswers();
     const sortedAnswers = [...filteredAnswers].sort((a, b) => a.id - b.id);
     const answersBySection = getAnswersBySection();
+
+    // Hitung total soal keseluruhan
+    const totalQuestionsAll = [20, 20, 20, 16, 20, 20, 12, 20, 20].reduce((a, b) => a + b, 0);
 
     if (loading) {
         return (
@@ -607,15 +608,15 @@ export default function IntelligenzResultsDetailsClient({
                     {answers.length === 0 ? (
                         <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
                             <p className="text-yellow-800">Belum ada jawaban yang tersimpan atau data jawaban sedang diproses.</p>
-                            <p className="text-yellow-600 text-sm mt-1">Total soal terjawab: {answers.length} dari 181 soal</p>
+                            <p className="text-yellow-600 text-sm mt-1">Total soal terjawab: {answers.length} dari {totalQuestionsAll} soal</p>
                         </div>
                     ) : (
                         <>
-                            <p className="text-sm text-gray-600 mb-3">Total soal terjawab: {answers.length} dari 181 soal ({((answers.length / 181) * 100).toFixed(1)}%)</p>
+                            <p className="text-sm text-gray-600 mb-3">Total soal terjawab: {answers.length} dari {totalQuestionsAll} soal ({((answers.length / totalQuestionsAll) * 100).toFixed(1)}%)</p>
 
                             {/* Section Statistics */}
-                            <div className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-2 mb-6">
-                                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(section => {
+                            <div className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-9 gap-2 mb-6">
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(section => {
                                     const sectionAnswers = answersBySection[section] || [];
                                     const totalQuestions = getTotalQuestionsInSection(section);
                                     const percentage = totalQuestions > 0 ? (sectionAnswers.length / totalQuestions) * 100 : 0;
@@ -643,7 +644,7 @@ export default function IntelligenzResultsDetailsClient({
                                 >
                                     Semua Section
                                 </button>
-                                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(section => (
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(section => (
                                     <button
                                         key={section}
                                         onClick={() => setSelectedSection(section)}
@@ -696,8 +697,8 @@ export default function IntelligenzResultsDetailsClient({
 
                 <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                     <p className="text-sm text-blue-800">
-                        <span className="font-semibold">Informasi:</span> Data jawaban tes Intelligenz Struktur Test terdiri dari 10 section dengan total 181 soal.
-                        {answers.length > 0 && ` Saat ini terlihat ${answers.length} jawaban yang terekam (${((answers.length / 181) * 100).toFixed(1)}% dari total soal).`}
+                        <span className="font-semibold">Informasi:</span> Data jawaban tes Intelligenz Struktur Test terdiri dari 9 section dengan total {totalQuestionsAll} soal.
+                        {answers.length > 0 && ` Saat ini terlihat ${answers.length} jawaban yang terekam (${((answers.length / totalQuestionsAll) * 100).toFixed(1)}% dari total soal).`}
                         {answers.length === 0 && " Belum ada jawaban yang terekam untuk tes ini."}
                     </p>
                 </div>

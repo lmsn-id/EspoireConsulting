@@ -167,8 +167,13 @@ export const section8Examples = [
       "Contoh ini memperlihatkan kubus a dengan kedudukan yang berbeda. \n\nMendapatkannya adalah dengan cara menggulingkan lebih dulu kubus itu ke kiri satu kali dan kemudian diputar ke kiri satu kali, sehingga sisi kubus yang bertanda dua segi empat hitam terletak di depan, seperti kubus a.\n\nOleh karena itu, pada lembar jawaban di belakang contoh 08, huruf a harus dicoret.",
   },
 ];
-
 export const section9Examples = [
+  {
+    type: "memorization",
+    question:
+      "Kata-kata yang perlu dihafalkan:\n\nBunga: Soka, Larat, Flamboyan, Yasmin, Dahlia\n\nPerkakas: Wajan, Jarum, Kikir, Cangkul, Palu\n\nBurung: Itik, Elang, Walet, Terukur, Nuri\n\nKesenian: Quatet, Arca, Opera, Ukiran, Gamelan\n\nBinatang: Rusa, Musang, Beruang, Harimau, Zebra",
+    timeToMemorize: 180,
+  },
   {
     question: "Kata yang mempunyai huruf permulaan – Q – adalah suatu",
     options: {
@@ -180,7 +185,7 @@ export const section9Examples = [
     },
     correctAnswer: "d",
     explanation:
-      "Quintet adalah termasuk dalam jenis kesenian, sehingga jawaban yang benar adalah d). \n\nOleh karena itu, pada lembar jawaban di belakang contoh 09 huruf d harus dicoret.",
+      "Quatet adalah termasuk dalam jenis kesenian, sehingga jawaban yang benar adalah d). \n\nOleh karena itu, pada lembar jawaban di belakang contoh 09 huruf d harus dipilih.",
   },
   {
     question: "Kata yang mempunyai huruf pertama – Z – adalah suatu.",
@@ -196,10 +201,3 @@ export const section9Examples = [
       "Zebra adalah termasuk dalam jenis binatang, sehingga jawaban yang benar adalah e). \n\nOleh karena itu, pada lembar jawaban di belakang contoh 09 huruf e harus dicoret.",
   },
 ];
-
-// Di file exampletes.ts, ubah section10Examples menjadi:
-export const section10Examples = {
-  question:
-    "📝 KATA-KATA YANG HARUS DIHAFAL (3 menit)\n\n🌺 BUNGA : SOKA, LARAT, FLAMBOYAN, YASMIN, DAHLIA\n\n🔧 PERKAKAS : WAJAN, JARUM, KIKIR, CANGKUL, PALU\n\n🐦 BURUNG : ITIK, ELANG, WALET, TEKUKUR, NURI\n\n🎭 KESENIAN : QUINTET, ARCA, OPERA, UKIRAN, GAMELAN\n\n🐅 BINATANG : RUSA, MUSANG, BERUANG, HARIMAU, ZEBRA\n\nSetelah waktu menghafal habis, anda akan diminta menjawab pertanyaan-pertanyaan berikut.\nTuliskan jawaban anda pada kolom yang disediakan.",
-  timeToMemorize: 180, // 3 menit dalam detik
-};

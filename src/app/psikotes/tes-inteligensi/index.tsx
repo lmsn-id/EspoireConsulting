@@ -14,7 +14,6 @@ import {
     intelligenzstrukturtest7,
     intelligenzstrukturtest8,
     intelligenzstrukturtest9,
-    intelligenzstrukturtest10,
     questions1,
     questions2,
     questions3,
@@ -24,7 +23,6 @@ import {
     questions7,
     questions8,
     questions9,
-    questions10
 } from "./question";
 import type {
     IntelligenzStrukturTestAnswerItem,
@@ -33,7 +31,7 @@ import type {
     IntelligenzStrukturTestFormValues,
     IntelligenzStrukturTestVoucherState
 } from "@/types/intelligenzstrukturtest";
-import { section1Examples, section2Examples, section3Examples, section4Examples, section5Examples, section6Examples, section7Examples, section8Examples, section9Examples, section10Examples } from "./exampletes";
+import { section1Examples, section2Examples, section3Examples, section4Examples, section5Examples, section6Examples, section7Examples, section8Examples, section9Examples } from "./exampletes";
 import { VoucherModal } from '@/components/psikotes/VoucherModal';
 import { UrlVoucherModal } from '@/components/psikotes/UrlVoucherModal';
 import { IntelligenzRulesModal } from '@/components/ist/IntelligenzRulesModal';
@@ -55,7 +53,6 @@ const SECTION_TIMES: Record<number, number> = {
     7: 7,
     8: 9,
     9: 5,
-    10: 6
 };
 
 const sectionQuestions = {
@@ -68,7 +65,6 @@ const sectionQuestions = {
     7: questions7,
     8: questions8,
     9: questions9,
-    10: questions10
 };
 
 const SECTION_QUESTION_TYPES = {
@@ -81,7 +77,6 @@ const SECTION_QUESTION_TYPES = {
     7: 'image-multiple-choice',
     8: 'image-multiple-choice',
     9: 'multiple-choice',
-    10: 'text-input'
 };
 
 const hasQuestion = (question: any): question is {
@@ -107,7 +102,7 @@ const STORAGE_KEYS = {
     TEST_STARTED: 'intelligenz_test_started'
 };
 
-// Komponen untuk tampilan hafalan section 10 (tanpa header jumlah soal)
+// Komponen untuk tampilan hafalan
 const MemorizationView = ({
     memorizationData,
     onTimeComplete
@@ -145,8 +140,8 @@ const MemorizationView = ({
                     <div className="inline-flex p-3 rounded-full bg-orange-100 mb-4">
                         <BookOpen className="w-8 h-8 text-orange-600" />
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-800 mb-2">Tahap Menghafal</h2>
-                    <p className="text-gray-600">Silahkan hafalkan kata-kata di bawah ini dengan seksama</p>
+                    <h2 className="text-2xl font-bold text-gray-800 mb-2">Tahap Menghafal - Section 9</h2>
+                    <p className="text-gray-600">Silahkan hafalkan kata-kata di bawah ini dengan seksama sebelum mengerjakan contoh soal</p>
                 </div>
 
                 <div className="mb-8 p-6 rounded-xl bg-linear-to-r from-orange-50 to-orange-100 border-2 border-orange-200">
@@ -263,10 +258,10 @@ export default function IntelligenzStrukturTestClient({
     const [sectionTimerStartedAt, setSectionTimerStartedAt] = useState<number | null>(null);
     const [currentSectionId, setCurrentSectionId] = useState<number>(1);
     const [isSectionTimerActive, setIsSectionTimerActive] = useState(false);
-    const [sectionTimerExpired, setSectionTimerExpired] = useState<boolean[]>([false, false, false, false, false, false, false, false, false, false]);
+    const [sectionTimerExpired, setSectionTimerExpired] = useState<boolean[]>([false, false, false, false, false, false, false, false, false]);
 
     // State untuk progress tracking
-    const [sectionExamplesCompleted, setSectionExamplesCompleted] = useState<boolean[]>([false, false, false, false, false, false, false, false, false, false]);
+    const [sectionExamplesCompleted, setSectionExamplesCompleted] = useState<boolean[]>([false, false, false, false, false, false, false, false, false]);
     const [sectionAnswers, setSectionAnswers] = useState<Record<number, Record<number, string>>>({});
 
     const webcamRef = useRef<Webcam>(null);
@@ -297,7 +292,7 @@ export default function IntelligenzStrukturTestClient({
         if (savedExamplesCompleted) {
             try {
                 const parsed = JSON.parse(savedExamplesCompleted);
-                if (Array.isArray(parsed) && parsed.length === 10) {
+                if (Array.isArray(parsed) && parsed.length === 9) {
                     setSectionExamplesCompleted(parsed);
                 }
             } catch (e) {
@@ -369,21 +364,6 @@ export default function IntelligenzStrukturTestClient({
     const isExamplesCompleted = useCallback((section: number) => {
         return sectionExamplesCompleted[section - 1] || false;
     }, [sectionExamplesCompleted]);
-
-    const canAccessSection = useCallback((section: number) => {
-        if (section === currentSection) return true;
-        if (section < currentSection) return false;
-        for (let i = currentSection; i < section; i++) {
-            const questions = sectionQuestions[i as keyof typeof sectionQuestions] || [];
-            const answeredCount = storedAnswers.filter(a =>
-                a.answer !== null && a.answer !== '' && questions.some(q => q.id === a.questionId)
-            ).length;
-            if (answeredCount < questions.length && !sectionTimerExpired[i - 1]) {
-                return false;
-            }
-        }
-        return true;
-    }, [currentSection, storedAnswers, sectionTimerExpired]);
 
     useEffect(() => {
         setIsClient(true);
@@ -498,15 +478,14 @@ export default function IntelligenzStrukturTestClient({
             setCurrentSectionExamples(section8Examples);
         } else if (currentSection === 9) {
             setCurrentSectionExamples(section9Examples);
-        } else {
-            setCurrentSectionExamples(section10Examples as any);
         }
     }, [currentSection]);
 
     // Check if examples should be shown
     useEffect(() => {
         if (testStarted && !isExamplesCompleted(currentSection)) {
-            if (currentSection === 10) {
+            // Untuk section 9, tampilkan tahap menghafal terlebih dahulu
+            if (currentSection === 9) {
                 setShowMemorization(true);
                 setShowExamples(false);
             } else {
@@ -542,7 +521,7 @@ export default function IntelligenzStrukturTestClient({
 
                     alert(`Waktu untuk Section ${currentSectionId} telah habis!`);
 
-                    if (currentSection < 10) {
+                    if (currentSection < 9) {
                         goToNextSection();
                     } else {
                         handleForceSubmit();
@@ -609,7 +588,7 @@ export default function IntelligenzStrukturTestClient({
                     });
                     localStorage.removeItem('intelligenz_section_timer');
 
-                    if (sectionId < 10) {
+                    if (sectionId < 9) {
                         setTimeout(() => {
                             goToNextSection();
                         }, 1000);
@@ -666,7 +645,8 @@ export default function IntelligenzStrukturTestClient({
         if (isExamplesCompleted(currentSection)) {
             startTestDirectly();
         } else {
-            if (currentSection === 10) {
+            // Untuk section 9, tampilkan menghafal, selain itu contoh soal biasa
+            if (currentSection === 9) {
                 setShowMemorization(true);
             } else {
                 setShowExamples(true);
@@ -682,8 +662,8 @@ export default function IntelligenzStrukturTestClient({
 
     const handleMemorizationComplete = () => {
         setShowMemorization(false);
-        markExamplesCompleted(currentSection);
-        startTestDirectly();
+        // Setelah menghafal selesai, tampilkan contoh soal
+        setShowExamples(true);
     };
 
     useEffect(() => {
@@ -834,7 +814,7 @@ export default function IntelligenzStrukturTestClient({
             return;
         }
 
-        if (currentSection < 10) {
+        if (currentSection < 9) {
             stopSectionTimer();
             const nextSection = currentSection + 1;
             setCurrentSection(nextSection);
@@ -891,7 +871,7 @@ export default function IntelligenzStrukturTestClient({
 
         try {
             const allAnswers: IntelligenzStrukturTestAnswerItem[] = [];
-            const allSections = [questions1, questions2, questions3, questions4, questions5, questions6, questions7, questions8, questions9, questions10];
+            const allSections = [questions1, questions2, questions3, questions4, questions5, questions6, questions7, questions8, questions9];
             allSections.forEach(questions => {
                 questions.forEach(q => {
                     const answer = storedAnswers.find(a => a.questionId === q.id);
@@ -966,7 +946,7 @@ export default function IntelligenzStrukturTestClient({
     const optionLabels = ['A', 'B', 'C', 'D', 'E'];
 
     const isLastQuestionInSection = currentQuestionIndex === currentQuestions.length - 1;
-    const isLastSection = currentSection === 10;
+    const isLastSection = currentSection === 9;
 
     const handleValidateVoucher = async () => {
         if (!voucherState.code.trim() || !validateVoucherCode) return;
@@ -1083,18 +1063,17 @@ export default function IntelligenzStrukturTestClient({
             <IntelligenzInstructionsModal
                 title="PETUNJUK UMUM TES"
                 content={[
-                    "Tes ini terdiri dari 10 kelompok soal dengan total soal.",
+                    "Tes ini terdiri dari 9 kelompok soal dengan total soal.",
                     "Setiap kelompok soal memiliki waktu pengerjaan yang berbeda:",
-                    "• Kelompok 1: 6 menit - Pilihan Ganda",
-                    "• Kelompok 2: 6 menit - Pilihan Ganda",
-                    "• Kelompok 3: 7 menit - Pilihan Ganda",
-                    "• Kelompok 4: 8 menit - Input Text",
-                    "• Kelompok 5: 10 menit - Input Text",
-                    "• Kelompok 6: 10 menit - Input Text",
-                    "• Kelompok 7: 7 menit - Pilihan Ganda Gambar",
-                    "• Kelompok 8: 9 menit - Pilihan Ganda Gambar",
-                    "• Kelompok 9: 5 menit - Pilihan Ganda",
-                    "• Kelompok 10: 3 menit menghafal + 6 menit mengerjakan - Input Text (Tes Hafalan Kata)",
+                    "• Kelompok 1: 6 menit - 20 soal Pilihan Ganda (1-20)",
+                    "• Kelompok 2: 6 menit - 20 soal Pilihan Ganda (21-40)",
+                    "• Kelompok 3: 7 menit - 20 soal Pilihan Ganda (41-60)",
+                    "• Kelompok 4: 8 menit - 16 soal Input Text (61-76)",
+                    "• Kelompok 5: 10 menit - 20 soal Input Text (77-96)",
+                    "• Kelompok 6: 10 menit - 20 soal Input Text (97-116)",
+                    "• Kelompok 7: 7 menit - 12 soal Pilihan Ganda Gambar (117-136)",
+                    "• Kelompok 8: 9 menit - 20 soal Pilihan Ganda Gambar (137-156)",
+                    "• Kelompok 9: 3 menit menghafal + contoh soal + 5 menit mengerjakan - 20 soal Pilihan Ganda (157-176)",
                     "",
                     "Setiap kelompok soal memiliki petunjuk pengerjaan yang berbeda.",
                     "Anda akan diberikan petunjuk khusus sebelum memulai setiap kelompok soal.",
@@ -1121,7 +1100,6 @@ export default function IntelligenzStrukturTestClient({
             7: intelligenzstrukturtest7,
             8: intelligenzstrukturtest8,
             9: intelligenzstrukturtest9,
-            10: intelligenzstrukturtest10,
         };
 
         return (
@@ -1133,11 +1111,13 @@ export default function IntelligenzStrukturTestClient({
         );
     }
 
-    // Tampilan untuk menghafal section 10 (tanpa header jumlah soal)
-    if (showMemorization && currentSection === 10) {
+    // Tampilan untuk menghafal section 9
+    if (showMemorization && currentSection === 9) {
+        // Cari data menghafal dari section9Examples (item pertama dengan type memorization)
+        const memorizationItem = section9Examples.find((item: any) => item.type === 'memorization');
         const memorizationData = {
-            question: (section10Examples as any).question || "",
-            timeToMemorize: (section10Examples as any).timeToMemorize || 180
+            question: memorizationItem?.question || "Kata-kata yang perlu dihafalkan:\n\nBunga: Mawar, Melati, Anggrek, Tulip, Kenanga\n\nPerkakas: Palu, Gergaji, Obeng, Tang, Bor\n\nBurung: Elang, Merpati, Gagak, Kenari, Cucakrawa\n\nKesenian: Tari, Lukis, Patung, Musik, Teater\n\nBinatang: Harimau, Gajah, Kucing, Anjing, Kuda",
+            timeToMemorize: memorizationItem?.timeToMemorize || 180
         };
 
         return (
@@ -1179,7 +1159,10 @@ export default function IntelligenzStrukturTestClient({
     }
 
     if (showExamples) {
-        const waitTime = currentSection === 10 ? undefined : undefined;
+        // Filter contoh soal (tanpa item type memorization)
+        const exampleQuestions = currentSection === 9
+            ? section9Examples.filter((item: any) => item.type !== 'memorization')
+            : currentSectionExamples;
 
         return (
             <IntelligenzExampleModal
@@ -1191,10 +1174,9 @@ export default function IntelligenzStrukturTestClient({
                                     currentSection === 6 ? intelligenzstrukturtest6.title :
                                         currentSection === 7 ? intelligenzstrukturtest7.title :
                                             currentSection === 8 ? intelligenzstrukturtest8.title :
-                                                currentSection === 9 ? intelligenzstrukturtest9.title :
-                                                    intelligenzstrukturtest10.title}`}
-                examples={currentSectionExamples}
-                waitTimeSeconds={waitTime}
+                                                intelligenzstrukturtest9.title}`}
+                examples={exampleQuestions}
+                waitTimeSeconds={undefined}
                 onComplete={handleExamplesComplete}
             />
         );
@@ -1259,10 +1241,25 @@ export default function IntelligenzStrukturTestClient({
                                                 currentSection === 6 ? intelligenzstrukturtest6.title :
                                                     currentSection === 7 ? intelligenzstrukturtest7.title :
                                                         currentSection === 8 ? intelligenzstrukturtest8.title :
-                                                            currentSection === 9 ? intelligenzstrukturtest9.title :
-                                                                intelligenzstrukturtest10.title} (${SECTION_TIMES[currentSection as keyof typeof SECTION_TIMES]} menit)`,
-                            startQuestionId: currentSection === 1 ? 1 : currentSection === 2 ? 21 : currentSection === 3 ? 41 : currentSection === 4 ? 61 : currentSection === 5 ? 77 : currentSection === 6 ? 97 : currentSection === 7 ? 117 : currentSection === 8 ? 137 : currentSection === 9 ? 157 : 177,
-                            endQuestionId: currentSection === 1 ? 20 : currentSection === 2 ? 40 : currentSection === 3 ? 60 : currentSection === 4 ? 76 : currentSection === 5 ? 96 : currentSection === 6 ? 116 : currentSection === 7 ? 128 : currentSection === 8 ? 156 : currentSection === 9 ? 176 : 181
+                                                            intelligenzstrukturtest9.title} (${SECTION_TIMES[currentSection as keyof typeof SECTION_TIMES]} menit)`,
+                            startQuestionId: currentSection === 1 ? 1 :
+                                currentSection === 2 ? 21 :
+                                    currentSection === 3 ? 41 :
+                                        currentSection === 4 ? 61 :
+                                            currentSection === 5 ? 77 :
+                                                currentSection === 6 ? 97 :
+                                                    currentSection === 7 ? 117 :
+                                                        currentSection === 8 ? 137 :
+                                                            157,
+                            endQuestionId: currentSection === 1 ? 20 :
+                                currentSection === 2 ? 40 :
+                                    currentSection === 3 ? 60 :
+                                        currentSection === 4 ? 76 :
+                                            currentSection === 5 ? 96 :
+                                                currentSection === 6 ? 116 :
+                                                    currentSection === 7 ? 136 :
+                                                        currentSection === 8 ? 156 :
+                                                            176
                         }}
                         storedAnswers={storedAnswers.map(a => ({
                             questionId: a.questionId,
@@ -1398,7 +1395,7 @@ export default function IntelligenzStrukturTestClient({
                         </button>
 
                         <div className="text-sm font-medium text-gray-600">
-                            Soal {currentQuestionIndex + 1} dari {currentQuestions.length} • Section {currentSection}/10
+                            Soal {currentQuestionIndex + 1} dari {currentQuestions.length} • Section {currentSection}/9
                         </div>
 
                         {isLastQuestionInSection ? (
